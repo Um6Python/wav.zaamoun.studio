@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Transposer Web App</title>
+    <meta name="description"
+        content="A simple, elegant tool to transpose audio files directly in your browser using Tone.js.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tone.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+    </div>
+
+    <main class="app-container">
+        <header>
+            <h1>Audio Transposer</h1>
+            <p>Upload an audio file, shift the pitch, and export seamlessly.</p>
+        </header>
+
+        <section class="card upload-section" id="drop-zone">
+            <input type="file" id="file-input" accept="audio/*" hidden>
+            <div class="upload-content">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <p>Drag & Drop audio file here<br><span>or click to browse</span></p>
+            </div>
+            <div id="file-info" class="file-info hidden">
+                <span id="file-name">filename.mp3</span>
+                <button id="remove-file" aria-label="Remove file">&times;</button>
+            </div>
+        </section>
+
+        <section class="card controls-section disabled" id="controls-panel">
+
+            <div class="visualizer-container">
+                <canvas id="visualizer"></canvas>
+            </div>
+
+            <div class="playback-controls">
+                <button id="play-btn" class="icon-btn play" aria-label="Play/Pause">
+                    <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8 5v14l11-7z" />
+                    </svg>
+                    <svg class="icon-pause hidden" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+                    </svg>
+                </button>
+                <div class="time-display">
+                    <span id="current-time">0:00</span> / <span id="total-time">0:00</span>
+                </div>
+            </div>
+
+            <div class="pitch-control">
+                <div class="pitch-header">
+                    <label for="pitch-slider">Semitone Shift</label>
+                    <span id="pitch-value">+0</span>
+                </div>
+                <input type="range" id="pitch-slider" min="-12" max="12" step="1" value="0">
+                <div class="pitch-ticks">
+                    <span>-12</span>
+                    <span>0</span>
+                    <span>+12</span>
+                </div>
+            </div>
+
+            <div class="pitch-control">
+                <div class="pitch-header">
+                    <label for="grain-size-slider">Smoothness (Grain Size)</label>
+                    <span id="grain-size-value">0.2s</span>
+                </div>
+                <input type="range" id="grain-size-slider" min="0.05" max="0.5" step="0.01" value="0.2">
+            </div>
+
+            <div class="action-buttons">
+                <button id="reset-btn" class="secondary-btn">Reset Pitch</button>
+                <button id="export-btn" class="primary-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Export Audio
+                </button>
+            </div>
+
+            <div id="export-status" class="status-msg hidden">Processing...</div>
+        </section>
+    </main>
+
+    <!-- App Logic -->
+    <script src="app.js"></script>
+</body>
+
+</html>
